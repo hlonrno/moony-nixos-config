@@ -16,7 +16,9 @@ in
     jujutsu
     jjui
     yazi
+    jmtpfs
     nixfmt
+    nushell
     aria2
     jq
     gcc
@@ -25,7 +27,7 @@ in
     gnumake
     wofi-emoji
     bibata-cursors
-    vesktop
+    goofcord #vesktop
     woomer
     zeal
     hyprcursor
@@ -33,6 +35,7 @@ in
     hyprshot
     hyprpicker
     gimp
+    krita
     playerctl
   ];
 

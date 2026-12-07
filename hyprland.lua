@@ -156,7 +156,7 @@ hl.bind("SUPER + SHIFT + P", function()
 end)
 hl.bind("SUPER + T", hl.dsp.exec_raw("kitty"))
 hl.bind("SUPER + E", hl.dsp.exec_raw("nautilus"))
-hl.bind("SUPER + A", hl.dsp.exec_raw("gimp"))
+hl.bind("SUPER + A", hl.dsp.exec_raw("krita"))
 hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + G", hl.dsp.layout("togglesplit"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
@@ -182,19 +182,19 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind("SUPER + M", hl.dsp.exec_raw([[
-echo 0 >> vol
-touch muted
-if [ 1 = $(cat muted) ]
+echo 0 >> .vol
+touch .muted
+if [ 1 = $(cat .muted) ]
 then
-	vol=$(cat vol)
+	vol=$(cat .vol)
 	wpctl set-volume @DEFAULT_SINK@ $vol
-	echo > muted
+	echo > .muted
 else 
 	vol="$(wpctl get-volume @DEFAULT_SINK@)"
 	vol=${vol:8}
-	echo $vol > vol
+	echo $vol > .vol
 	wpctl set-volume @DEFAULT_SINK@ 0
-	echo 1 > muted
+	echo 1 > .muted
 fi
 ]]))
 
@@ -218,10 +218,13 @@ hl.define_submap("playerctl", function()
 
 	hl.bind("SPACE", hl.dsp.exec_raw("playerctl play-pause"))
 	hl.bind("RIGHT", hl.dsp.exec_raw("playerctl position 5+"))
-	hl.bind("LEFT", hl.dsp.exec_raw("playerctl position 5-"))
+	hl.bind("LEFT",  hl.dsp.exec_raw("playerctl position 5-"))
 	hl.bind("J", hl.dsp.exec_raw("playerctl next"))
 	hl.bind("K", hl.dsp.exec_raw("playerctl previous"))
 	hl.bind("MINUS", hl.dsp.exec_raw("playerctl volume .05-"))
 	hl.bind("EQUAL", hl.dsp.exec_raw("playerctl volume .05+"))
+	hl.bind("SUPER + R", hl.dsp.exec_raw("playerctl loop none"))
+	hl.bind("R",         hl.dsp.exec_raw("playerctl loop track"))
+	hl.bind("SHIFT + R", hl.dsp.exec_raw("playerctl loop playlist"))
 end)
 
